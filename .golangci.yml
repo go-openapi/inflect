@@ -2,10 +2,16 @@ version: "2"
 linters:
   default: all
   disable:
+    - goconst # this linter has gone noisy. Disabled
     - depguard
     - funlen
+    - gochecknoglobals # this package declare static maps
+    - gochecknoinits # and initializes them
     - godox
+    - gomodguard
+    - gomodguard_v2
     - exhaustruct
+    - exhaustruct_v5
     - nlreturn
     - nonamedreturns
     - noinlineerr
