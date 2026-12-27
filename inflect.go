@@ -422,12 +422,15 @@ func (rs *Ruleset) ParameterizeJoin(word, sep string) string {
 	word = notURLSafe.ReplaceAllString(word, "")
 	word = strings.ReplaceAll(word, " ", sep)
 	if len(sep) > 0 {
-		squash, err := regexp.Compile(sep + "+")
+		squash, err := regexp.Compile(regexp.QuoteMeta(sep) + "+")
 		if err == nil {
 			word = squash.ReplaceAllString(word, sep)
 		}
 	}
-	word = strings.Trim(word, sep+" ")
+	for len(sep) > 0 && (strings.HasPrefix(word, sep) || strings.HasSuffix(word, sep)) {
+		word = strings.TrimPrefix(strings.TrimSuffix(word, sep), sep)
+	}
+	word = strings.Trim(word, " ")
 	return word
 }
 
