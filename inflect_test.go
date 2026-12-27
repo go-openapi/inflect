@@ -82,6 +82,18 @@ func TestCapitalize(t *testing.T) {
 	}
 }
 
+func TestFirstRuneHandling(t *testing.T) {
+	// The first character may be multi-byte: slicing word[:1] corrupts it.
+	assertEqual(t, "Éclair", Capitalize("éclair"))
+	assertEqual(t, "éclairTest", CamelizeDownFirst("ÉclairTest"))
+	assertEqual(t, "Éclair", Humanize("éclair_id"))
+
+	// Empty input must not panic.
+	assertEqual(t, "", Capitalize(""))
+	assertEqual(t, "", CamelizeDownFirst(""))
+	assertEqual(t, "", Humanize(""))
+}
+
 func TestCamelize(t *testing.T) {
 	for camel, underscore := range CamelToUnderscore {
 		assertEqual(t, camel, Camelize(underscore))

@@ -356,7 +356,7 @@ func (rs *Ruleset) Singularize(word string) string {
 
 // Capitalize uppercase first character.
 func (rs *Ruleset) Capitalize(word string) string {
-	return strings.ToUpper(word[:1]) + word[1:]
+	return mapFirstRune(word, unicode.ToUpper)
 }
 
 // Camelize makes a word camel-case: "dino_party" -> "DinoParty".
@@ -367,8 +367,7 @@ func (rs *Ruleset) Camelize(word string) string {
 
 // CamelizeDownFirst is the same as Camelcase but with first letter downcased.
 func (rs *Ruleset) CamelizeDownFirst(word string) string {
-	word = Camelize(word)
-	return strings.ToLower(word[:1]) + word[1:]
+	return mapFirstRune(rs.Camelize(word), unicode.ToLower)
 }
 
 // Titleize capitalizes every word in sentence: "hello there" -> "Hello There".
@@ -391,8 +390,7 @@ func (rs *Ruleset) Humanize(word string) string {
 	for _, rule := range rs.humans {
 		word = strings.ReplaceAll(word, rule.suffix, rule.replacement)
 	}
-	sentance := rs.seperatedWords(word, " ")
-	return strings.ToUpper(sentance[:1]) + sentance[1:]
+	return mapFirstRune(rs.seperatedWords(word, " "), unicode.ToUpper)
 }
 
 // ForeignKey makes an underscored foreign key name: "Person" -> "person_id".
@@ -634,6 +632,17 @@ func Asciify(word string) string {
 }
 
 // helper funcs
+
+// mapFirstRune applies fn to the first rune of s, leaving the rest
+// untouched. It returns s unchanged when s is empty.
+func mapFirstRune(s string, fn func(rune) rune) string {
+	r, size := utf8.DecodeRuneInString(s)
+	if size == 0 {
+		return s
+	}
+
+	return string(fn(r)) + s[size:]
+}
 
 func reverse(s string) string {
 	o := make([]rune, utf8.RuneCountInString(s))
