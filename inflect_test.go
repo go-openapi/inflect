@@ -204,6 +204,14 @@ func TestParameterizeWithCustomSeparator(t *testing.T) {
 	}
 }
 
+func TestParameterizeWithRegexpSeparator(t *testing.T) {
+	// A separator that is a regexp metacharacter must be treated literally:
+	// "." used to compile to ".+" and swallow the whole string.
+	assertEqual(t, "hello.world", ParameterizeJoin("hello world", "."))
+	assertEqual(t, "hello+world", ParameterizeJoin("hello  world", "+"))
+	assertEqual(t, "hello*world", ParameterizeJoin(" hello world ", "*"))
+}
+
 func TestTypeify(t *testing.T) {
 	for klass, table := range ClassNameToTableName {
 		assertEqual(t, klass, Typeify(table))
