@@ -18,6 +18,9 @@ Originally forked from https://bitbucket.org/pkg/inflect under a MIT License.
 
 ## Announcements
 
+* **2025-12-30** : frozen, pending archive
+  * The inflect library is about to be archived and won’t take external contributions until the only feature we use (pluralization) is migrated to our mangler.
+
 * **2025-12-19** : new community chat on discord
   * a new discord community channel is available to be notified of changes and support users
 
