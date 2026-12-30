@@ -229,6 +229,11 @@ func TestHumanize(t *testing.T) {
 	}
 }
 
+func TestHumanizeOnlyStripsTrailingID(t *testing.T) {
+	assertEqual(t, "User id number", Humanize("user_id_number"))
+	assertEqual(t, "Identity", Humanize("identity_id"))
+}
+
 func TestHumanizeByString(t *testing.T) {
 	AddHuman("col_rpted_bugs", "reported bugs")
 	assertEqual(t, "90 reported bugs recently", Humanize("90 col_rpted_bugs recently"))

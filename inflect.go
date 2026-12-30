@@ -385,7 +385,7 @@ func (rs *Ruleset) Underscore(word string) string {
 //
 // Uses custom friendly replacements via AddHuman().
 func (rs *Ruleset) Humanize(word string) string {
-	word = replaceLast(word, "_id", "") // strip foreign key kinds
+	word = strings.TrimSuffix(word, "_id") // strip foreign key kinds
 	// replace and strings in humans list
 	for _, rule := range rs.humans {
 		word = strings.ReplaceAll(word, rule.suffix, rule.replacement)
