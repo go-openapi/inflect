@@ -4,13 +4,14 @@
 
 | Total Contributors | Total Contributions |
 | --- | --- |
-| 5  | 54  |
+| 6  | 59  |
 
 | Username | All Time Contribution Count | All Commits |
 | --- | --- | --- |
-| @fredbi | 35 | <https://github.com/go-openapi/inflect/commits?author=fredbi> |
+| @fredbi | 37 | <https://github.com/go-openapi/inflect/commits?author=fredbi> |
 | @chrisfarms | 13 | <https://github.com/go-openapi/inflect/commits?author=chrisfarms> |
 | @hirochachacha | 4 | <https://github.com/go-openapi/inflect/commits?author=hirochachacha> |
+| @baimocn | 3 | <https://github.com/go-openapi/inflect/commits?author=baimocn> |
 | @casualjim | 1 | <https://github.com/go-openapi/inflect/commits?author=casualjim> |
 | @roktas | 1 | <https://github.com/go-openapi/inflect/commits?author=roktas> |
 
